@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar del Sur | Administración</title><style>
+*{box-sizing:border-box}body{margin:0;background:#091522;color:#eef5fa;font:16px system-ui;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:100%;max-width:420px;background:#112334;border:1px solid #294356;border-radius:20px;padding:28px}small{color:#55c8df;letter-spacing:2px}h1{font-size:28px;margin:12px 0}p{color:#b8cad8;line-height:1.5}button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:10px;font:600 16px system-ui;background:#eef5fa;color:#102334;cursor:pointer}button:disabled{opacity:.5}#uid{overflow-wrap:anywhere;font-family:monospace}#status{overflow-wrap:anywhere} [hidden]{display:none!important}
+</style></head><body><main><small>RADAR DEL SUR</small><h1>Administración</h1><p>Configuración inicial del acceso. La publicación de alertas todavía está deshabilitada.</p><button id="login" disabled>Iniciar sesión con Google</button><section id="account" hidden><p id="email"></p><p>UID de Firebase:</p><p id="uid"></p><button id="copy">Copiar UID</button><button id="logout">Cerrar sesión</button></section><p id="status" role="status">Conectando con Firebase…</p></main><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+const app=initializeApp({apiKey:'AIzaSyCfmPaQfCfXqP6nUU5zTJAspha63RuzrS4',authDomain:'radar-del-sur.firebaseapp.com',projectId:'radar-del-sur',storageBucket:'radar-del-sur.firebasestorage.app',messagingSenderId:'741695050947',appId:'1:741695050947:web:7002ed57ab84b66db37e76'});
+const auth=getAuth(app), provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+const $=id=>document.getElementById(id);const status=s=>{$('status').textContent=s};
+onAuthStateChanged(auth,user=>{$('login').hidden=!!user;$('login').disabled=false;$('account').hidden=!user;$('email').textContent=user?.email||'';$('uid').textContent=user?.uid||'';status(user?'Sesión iniciada. Los permisos administrativos aún no están habilitados.':'Iniciá sesión para continuar.');},e=>status(e.code||e.message));
+$('login').onclick=async()=>{ $('login').disabled=true;try{await signInWithPopup(auth,provider)}catch(e){status('Error: '+(e.code||e.message))}finally{$('login').disabled=false}};
+$('logout').onclick=async()=>{try{await signOut(auth)}catch(e){status(e.code||e.message)}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('uid').textContent);status('UID copiado.')}catch(e){status('Seleccioná y copiá el UID manualmente.')}};
+</script></body></html>
