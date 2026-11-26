@@ -4,32 +4,78 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Descargá Radar del Sur, la aplicación meteorológica gratuita para Android en Argentina.">
+    <meta name="description" content="Radar del Sur, aplicación meteorológica gratuita para Android y iPhone en Argentina.">
     <title>Radar del Sur | Descargá la aplicación</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="logo.webp">
 
     <style>
+        .devices {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .device-card {
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            min-width: 0;
+        }
+
+        .android-card {
+            background: #183127;
+            border: 1px solid #325d45;
+        }
+
+        .iphone-card {
+            background: #142c40;
+            border: 1px solid #32566d;
+        }
+
+        .device-icon {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .device-card h2 {
+            margin: 5px 0 12px;
+            font-size: 24px;
+        }
+
         .download-button {
-            display: inline-block;
+            display: block;
+            box-sizing: border-box;
             background: #55c8df;
             color: #091522 !important;
-            padding: 18px 25px;
+            padding: 16px 12px;
             border-radius: 12px;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: bold;
             text-decoration: none;
             margin: 12px 0;
             text-align: center;
+            transition: background 0.2s;
         }
 
-        .download-button:hover {
+        .android-button {
+            background: #80d99d;
+        }
+
+        .android-button:hover {
+            background: #a2edb9;
+        }
+
+        .iphone-button:hover {
             background: #80deea;
         }
 
         .download-info {
             font-size: 13px;
             opacity: 0.85;
+            line-height: 1.6;
         }
 
         .donaciones {
@@ -56,6 +102,7 @@
             font-size: 26px;
             margin: 10px 0;
             letter-spacing: 1px;
+            overflow-wrap: anywhere;
         }
 
         .copy-button {
@@ -74,6 +121,44 @@
 
         .instalacion li {
             margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .install-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .install-section {
+            background: #122437;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #29475b;
+            min-width: 0;
+        }
+
+        .install-section h3 {
+            color: #55c8df;
+        }
+
+        .install-section ol {
+            padding-left: 22px;
+        }
+
+        @media (max-width: 650px) {
+            .devices,
+            .install-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .device-card {
+                padding: 20px;
+            }
+
+            .donaciones {
+                padding: 18px;
+            }
         }
     </style>
 </head>
@@ -99,7 +184,9 @@
         <img src="logo.webp" alt="Logo de Radar del Sur">
 
         <div>
-            <span class="tag">ARGENTINA · DISPONIBLE PARA ANDROID</span>
+            <span class="tag">
+                ARGENTINA · ANDROID Y IPHONE
+            </span>
 
             <h1>El tiempo, más cerca.</h1>
 
@@ -110,18 +197,69 @@
                 meteorológicos de tu zona.
             </p>
 
-            <a class="download-button"
-               href="https://github.com/defilippicordoba-cell/radar-del-sur/releases/download/v3.3/app-release.apk">
-                ⬇ DESCARGAR APLICACIÓN
-            </a>
+            <div class="devices">
 
-            <p class="download-info">
-                Versión 3.3 · Android 8.0 o superior · 13,7 MB · Gratis
-            </p>
+                <section class="device-card android-card">
 
-            <a class="button" href="https://www.smn.gob.ar/alertas">
+                    <div class="device-icon">📱</div>
+
+                    <h2>Android</h2>
+
+                    <p class="download-info">
+                        Aplicación para celulares y tablets Android.
+                    </p>
+
+                    <a class="download-button android-button"
+                       href="https://github.com/defilippicordoba-cell/radar-del-sur/releases/download/v3.3/app-release.apk">
+                        ⬇ Descargar para Android
+                    </a>
+
+                    <p class="download-info">
+                        Versión 3.3<br>
+                        Android 8.0 o superior<br>
+                        13,7 MB · Gratis
+                    </p>
+
+                    <a href="#instalar-android">
+                        Cómo instalar
+                    </a>
+
+                </section>
+
+                <section class="device-card iphone-card">
+
+                    <div class="device-icon">📲</div>
+
+                    <h2>iPhone</h2>
+
+                    <p class="download-info">
+                        Aplicación web para dispositivos iOS.
+                    </p>
+
+                    <a class="download-button iphone-button"
+                       href="iphone/">
+                        Abrir Radar del Sur
+                    </a>
+
+                    <p class="download-info">
+                        Versión web<br>
+                        Sin necesidad de App Store<br>
+                        Gratis
+                    </p>
+
+                    <a href="#instalar-iphone">
+                        Cómo instalar
+                    </a>
+
+                </section>
+
+            </div>
+
+            <a class="button"
+               href="https://www.smn.gob.ar/alertas">
                 Consultar alertas oficiales del SMN
             </a>
+
         </div>
 
     </section>
@@ -159,45 +297,117 @@
 
         <h2>¿Cómo instalar Radar del Sur?</h2>
 
-        <ol>
-            <li>
-                Presioná el botón Descargar aplicación.
-            </li>
+        <div class="install-grid">
 
-            <li>
-                Esperá a que finalice la descarga del archivo APK.
-            </li>
+            <section class="install-section"
+                     id="instalar-android">
 
-            <li>
-                Abrí el archivo descargado desde tu celular.
-            </li>
+                <h3>📱 Instalación en Android</h3>
 
-            <li>
-                Si Android lo solicita, autorizá temporalmente
-                la instalación de aplicaciones desde tu navegador.
-            </li>
+                <ol>
+                    <li>
+                        Presioná Descargar para Android.
+                    </li>
 
-            <li>
-                Presioná Instalar y luego Abrir.
-                Desactivá nuevamente el permiso de instalación
-                desde fuentes externas.
-            </li>
+                    <li>
+                        Esperá a que finalice la descarga
+                        del archivo APK.
+                    </li>
 
-            <li>
-                Seleccioná tu localidad y comenzá a utilizar
-                Radar del Sur.
-            </li>
-        </ol>
+                    <li>
+                        Abrí el archivo descargado
+                        desde tu celular.
+                    </li>
 
-        <p>
-            Descargá la aplicación únicamente desde esta página.
-            No desactives las protecciones de seguridad de Android.
-        </p>
+                    <li>
+                        Si Android lo solicita, autorizá
+                        temporalmente la instalación de
+                        aplicaciones desde tu navegador.
+                    </li>
 
-        <p class="download-info">
-            Actualmente disponible únicamente para Android.
-            No disponible para iPhone ni en Google Play.
-        </p>
+                    <li>
+                        Presioná Instalar y luego Abrir.
+                    </li>
+
+                    <li>
+                        Desactivá nuevamente el permiso
+                        de instalación desde fuentes externas.
+                    </li>
+
+                    <li>
+                        Seleccioná tu localidad y comenzá
+                        a utilizar Radar del Sur.
+                    </li>
+                </ol>
+
+                <p class="download-info">
+                    Descargá únicamente desde esta página.
+                    No desactives las protecciones de
+                    seguridad de Android.
+                    Actualmente no disponible en Google Play.
+                </p>
+
+            </section>
+
+            <section class="install-section"
+                     id="instalar-iphone">
+
+                <h3>📲 Instalación en iPhone</h3>
+
+                <ol>
+                    <li>
+                        Abrí esta página desde Safari.
+                        Si ingresaste desde Instagram,
+                        abrí el enlace en Safari.
+                    </li>
+
+                    <li>
+                        Presioná el botón Abrir Radar del Sur
+                        correspondiente a iPhone.
+                    </li>
+
+                    <li>
+                        Tocá el botón Compartir de Safari,
+                        identificado con un cuadrado
+                        y una flecha hacia arriba.
+                    </li>
+
+                    <li>
+                        Buscá la opción Agregar a inicio
+                        o Añadir a pantalla de inicio.
+                    </li>
+
+                    <li>
+                        Si aparece la opción Abrir como
+                        app web, mantenela activada.
+                    </li>
+
+                    <li>
+                        Presioná Agregar.
+                    </li>
+
+                    <li>
+                        Abrí Radar del Sur desde el nuevo
+                        icono de tu pantalla de inicio
+                        y seleccioná tu localidad.
+                    </li>
+                </ol>
+
+                <p class="download-info">
+                    No necesitás descargar archivos ni
+                    ingresar a la App Store. Las actualizaciones
+                    de la versión web se realizan desde
+                    nuestro sitio.
+                </p>
+
+                <a class="download-button iphone-button"
+                   href="iphone/">
+                    Abrir aplicación para iPhone
+                </a>
+
+            </section>
+
+        </div>
 
     </section>
 
@@ -225,7 +435,8 @@
                 Banco Macro
             </p>
 
-            <button class="copy-button" onclick="copiarAlias()">
+            <button class="copy-button"
+                    onclick="copiarAlias()">
                 Copiar alias
             </button>
 
@@ -239,7 +450,9 @@
         </p>
 
         <p>
-            <strong>¡Gracias por ser parte de Radar del Sur!</strong>
+            <strong>
+                ¡Gracias por ser parte de Radar del Sur!
+            </strong>
         </p>
 
     </section>
@@ -252,6 +465,8 @@
         Los avisos se cargan manualmente y pueden no estar
         actualizados en tiempo real. Actualmente no se realizan
         envíos automáticos de alertas ni alarmas meteorológicas.
+        Para consultar los avisos es necesario ingresar a
+        la aplicación y contar con conexión a internet.
         La ausencia de avisos no implica ausencia de peligro.
         Consultá siempre las fuentes oficiales y seguí
         las indicaciones de las autoridades.
@@ -269,13 +484,16 @@
 
 <script>
     async function copiarAlias() {
-        const estado = document.getElementById("estado-copia");
+        const estado =
+            document.getElementById("estado-copia");
 
         try {
             await navigator.clipboard.writeText("RADARDELSUR");
-            estado.textContent = "¡Alias copiado correctamente!";
+            estado.textContent =
+                "¡Alias copiado correctamente!";
         } catch (error) {
-            estado.textContent = "Copiá manualmente el alias RADARDELSUR.";
+            estado.textContent =
+                "Copiá manualmente el alias RADARDELSUR.";
         }
     }
 </script>
